@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王嘉皓</title>
+<meta name="description" content="王嘉皓 — 三维动画、绘本、插画。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161616'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='serif'%3E王%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#161616;
+  --grey:#8a857e;
+  --line:#e2ded8;
+  --pale:#f2efeb;
+  --col:1120px;
+  --serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--col);margin:0 auto;padding:0 30px}
+@media(max-width:560px){.wrap{padding:0 18px}}
+
+.bar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  min-height:50px;padding-top:12px;padding-bottom:12px}
+.bar .name{font-family:var(--serif);font-size:15px;letter-spacing:.08em}
+.bar nav{display:flex;gap:22px;font-size:12.5px;color:var(--grey);overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{white-space:nowrap}
+.bar nav a:hover{color:var(--ink)}
+@media(max-width:620px){
+  .bar .wrap{flex-direction:column;align-items:flex-start;gap:3px;padding-top:9px;padding-bottom:9px}
+  .bar nav{gap:15px;width:100%}
+}
+
+.masthead{padding:62px 0 0}
+.masthead h1{font-family:var(--serif);font-weight:400;
+  font-size:clamp(34px,5.4vw,62px);line-height:1.06;letter-spacing:.06em}
+
+.work{padding-top:54px}
+.entry{padding-top:18px;border-top:1px solid var(--line)}
+.entry .head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.entry h2{font-family:var(--serif);font-weight:400;font-size:clamp(17px,2.1vw,21px);
+  line-height:1.4;letter-spacing:.02em}
+.entry .tag{margin-left:auto;font-size:12.5px;color:var(--grey);letter-spacing:.04em;white-space:nowrap}
+@media(max-width:560px){.entry .tag{margin-left:0}}
+
+/* 照片墙：三列瀑布流 */
+.wall{columns:3;column-gap:14px;margin-top:24px}
+.wall img{width:100%;margin-bottom:14px;break-inside:avoid;display:block;
+  background:var(--pale);cursor:zoom-in}
+@media(max-width:860px){.wall{columns:2}}
+@media(max-width:520px){.wall{columns:1}}
+
+/* 表情：等大格 */
+.sheet{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:24px}
+.sheet img{width:100%;background:transparent}
+@media(max-width:760px){.sheet{grid-template-columns:repeat(4,1fr)}}
+
+/* 视频 */
+.film{margin-top:24px;max-width:820px}
+.film video{width:100%;background:#000;display:block}
+.print-only{display:none}
+
+footer{margin-top:82px;border-top:1px solid var(--line);padding:24px 0 58px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:13px;color:var(--grey)}
+footer a{color:var(--grey)}
+footer a:hover{color:var(--ink)}
+
+#lb{position:fixed;inset:0;z-index:200;background:rgba(12,12,12,.96);
+  display:none;align-items:center;justify-content:center;padding:22px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:calc(100vh - 80px);width:auto;height:auto}
+#lb .x{position:absolute;top:12px;right:18px;color:#fff;font-size:28px;line-height:1;
+  cursor:pointer;opacity:.7;font-family:sans-serif}
+#lb .x:hover{opacity:1}
+@media(max-width:560px){#lb{padding:10px}#lb img{max-height:calc(100vh - 66px)}}
+
+@media print{
+  @page{size:A4;margin:15mm 13mm}
+  body{font-size:9.5pt;line-height:1.55}
+  .bar{display:none}
+  #lb{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .masthead{padding:0 0 5mm}
+  .masthead h1{font-size:24pt}
+  .work{padding-top:7mm}
+  .entry{padding-top:3.5mm}
+  .entry .head{break-after:avoid;page-break-after:avoid}
+  .entry h2{font-size:13pt}
+  /* 打印：多列会整块跳页，改网格；单元格统一 4:3 白底，图片居中不留空档 */
+  .wall{columns:auto!important;-webkit-columns:auto!important;column-gap:0!important;
+        display:grid!important;grid-template-columns:repeat(3,1fr);gap:3mm;
+        align-items:start;margin-top:4mm}
+  .wall img{margin-bottom:0!important;width:100%;
+        aspect-ratio:4/3;object-fit:contain;object-position:center;background:#fff;
+        break-inside:avoid}
+  .sheet{grid-template-columns:repeat(8,1fr);gap:2mm;margin-top:4mm}
+  .film{max-width:none}
+  .film video{display:none}
+  .film .print-only{display:block}
+  .print-only{display:block}
+  footer{margin-top:7mm;padding:4mm 0 0}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="name" href="#top">王嘉皓</a>
+    <nav>
+      <a href="#typebook">字体与版式</a>
+      <a href="#wang">王三街</a>
+      <a href="#travel">他喜欢去旅行</a>
+      <a href="#kouji">口技</a>
+      <a href="#worker">打工鱼</a>
+      <a href="#draw">插画</a>
+    </nav>
+  </div>
+</div>
+
+<header class="masthead" id="top">
+  <div class="wrap">
+    <h1>王嘉皓</h1>
+  </div>
+</header>
+
+<section class="work" id="typebook">
+  <div class="wrap">
+    <div class="entry">
+      <div class="head">
+        <h2>《字体与版式设计》</h2>
+        <span class="tag">字体 / 版式　2025</span>
+      </div>
+      <div class="wall">
+        <picture><source type="image/webp" srcset="ty_02_chachanteng.webp"><img src="ty_02_chachanteng.jpg" alt="茶餐厅 跨页" loading="lazy" width="1100" height="517"></picture>
+        <picture><source type="image/webp" srcset="ty_03_cc_text.webp"><img src="ty_03_cc_text.jpg" alt="茶餐厅 带文字版" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_04_impulse.webp"><img src="ty_04_impulse.jpg" alt="脉冲 FORCE IMPULSE 字排海报" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_05_impulse_line.webp"><img src="ty_05_impulse_line.jpg" alt="脉冲 线稿" loading="lazy" width="1100" height="813"></picture>
+        <picture><source type="image/webp" srcset="ty_06_causal.webp"><img src="ty_06_causal.jpg" alt="Causal Park 因果公园" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_07_char.webp"><img src="ty_07_char.jpg" alt="Causal Park 文字实验" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_08_causal2.webp"><img src="ty_08_causal2.jpg" alt="Causal Park 另一版" loading="lazy" width="1100" height="782"></picture>
+        <picture><source type="image/webp" srcset="ty_09_nagato.webp"><img src="ty_09_nagato.jpg" alt="长门有希 诞生日" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_10_nagato_bw.webp"><img src="ty_10_nagato_bw.jpg" alt="长门有希 黑白版" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_11_cmyx.webp"><img src="ty_11_cmyx.jpg" alt="长门有希 竖排实验" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_12_imup.webp"><img src="ty_12_imup.jpg" alt="I'm up. 大字实验" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_13_sky.webp"><img src="ty_13_sky.jpg" alt="夜空 小字排版" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_14_trip.webp"><img src="ty_14_trip.jpg" alt="TRIP 图文混排" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_15_collage.webp"><img src="ty_15_collage.jpg" alt="人和猪 拼贴" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_16_lifeguard.webp"><img src="ty_16_lifeguard.jpg" alt="救生员 跨页" loading="lazy" width="1100" height="517"></picture>
+        <picture><source type="image/webp" srcset="ty_17_illust.webp"><img src="ty_17_illust.jpg" alt="插画练习" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="ty_20_piggy.webp"><img src="ty_20_piggy.jpg" alt="Blissful Piggy 字体海报" loading="lazy" width="1100" height="764"></picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="wang">
+  <div class="wrap">
+    <div class="entry">
+      <div class="head">
+        <h2>《百年老街·王三街》第一集</h2>
+        <span class="tag">三维动画　2025</span>
+      </div>
+      <div class="wall">
+        <picture><source type="image/webp" srcset="wsj_shot.webp"><img src="wsj_shot.jpg"   alt="《百年老街·王三街》第一集 成片" loading="lazy" width="1100" height="620"></picture>
+        <picture><source type="image/webp" srcset="wsj_shot2.webp"><img src="wsj_shot2.jpg"  alt="《百年老街·王三街》第一集 成片" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="wsj_poster.webp"><img src="wsj_poster.jpg" alt="《抚育之情》海报" loading="lazy" width="777" height="1100"></picture>
+        <picture><source type="image/webp" srcset="wsj_rig.webp"><img src="wsj_rig.jpg" alt="Maya 骨骼绑定" loading="lazy" width="1100" height="650"></picture>
+        <picture><source type="image/webp" srcset="wsj1.webp"><img src="wsj1.jpg" alt="分镜 大门牌坊" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="wsj2.webp"><img src="wsj2.jpg" alt="分镜 肉孜托孤" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="wsj3.webp"><img src="wsj3.jpg" alt="分镜 航拍阿克苏" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="wsj4.webp"><img src="wsj4.jpg" alt="分镜 学堂" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="wsj5.webp"><img src="wsj5.jpg" alt="分镜 室内苏醒" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="wsj6.webp"><img src="wsj6.jpg" alt="分镜 离开阿克苏" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="wsj7.webp"><img src="wsj7.jpg" alt="分镜 航拍阿克苏之二" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="wsj8.webp"><img src="wsj8.jpg" alt="分镜 航拍王三街" loading="lazy" width="1100" height="619"></picture>
+        <picture><source type="image/webp" srcset="wsj9.webp"><img src="wsj9.jpg" alt="分镜 新疆小院" loading="lazy" width="1100" height="1100"></picture>
+        <picture><source type="image/webp" srcset="rev13.webp"><img src="rev13.jpg" alt="分镜修改稿 学堂" loading="lazy" width="1100" height="676"></picture>
+        <picture><source type="image/webp" srcset="rev16.webp"><img src="rev16.jpg" alt="分镜修改稿 老街" loading="lazy" width="1100" height="676"></picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="travel">
+  <div class="wrap">
+    <div class="entry">
+      <div class="head">
+        <h2>绘本《他喜欢去旅行》</h2>
+        <span class="tag">绘本　2025</span>
+      </div>
+      <div class="wall">
+        <picture><source type="image/webp" srcset="pb_cover.webp"><img src="pb_cover.jpg" alt="《他喜欢去旅行》封面" loading="lazy" width="1100" height="517"></picture>
+        <picture><source type="image/webp" srcset="pb_title.webp"><img src="pb_title.jpg" alt="《他喜欢去旅行》扉页" loading="lazy" width="1100" height="1033"></picture>
+        <picture><source type="image/webp" srcset="pb_01.webp"><img src="pb_01.jpg" alt="内页" loading="lazy" width="1100" height="517"></picture>
+        <picture><source type="image/webp" srcset="pb_02.webp"><img src="pb_02.jpg" alt="内页" loading="lazy" width="1100" height="517"></picture>
+        <picture><source type="image/webp" srcset="pb_03.webp"><img src="pb_03.jpg" alt="内页" loading="lazy" width="1100" height="517"></picture>
+        <picture><source type="image/webp" srcset="pb_04.webp"><img src="pb_04.jpg" alt="内页" loading="lazy" width="1100" height="517"></picture>
+        <picture><source type="image/webp" srcset="pb_05.webp"><img src="pb_05.jpg" alt="内页" loading="lazy" width="1100" height="517"></picture>
+        <picture><source type="image/webp" srcset="pb_06.webp"><img src="pb_06.jpg" alt="内页" loading="lazy" width="1100" height="517"></picture>
+        <picture><source type="image/webp" srcset="pb_07.webp"><img src="pb_07.jpg" alt="内页" loading="lazy" width="1100" height="517"></picture>
+        <picture><source type="image/webp" srcset="pb_08.webp"><img src="pb_08.jpg" alt="内页" loading="lazy" width="1100" height="517"></picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="kouji">
+  <div class="wrap">
+    <div class="entry">
+      <div class="head">
+        <h2>绘本《口技》</h2>
+        <span class="tag">绘本　2024</span>
+      </div>
+      <figure class="film">
+        <video controls preload="none" playsinline poster="kouji_video_poster.jpg">
+          <source src="kouji_book.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <figure class="film print-only">
+        <picture><source type="image/webp" srcset="kouji_video_poster.webp"><img src="kouji_video_poster.jpg" alt="《口技》实体绘本" width="960" height="720"></picture>
+      </figure>
+      <div class="wall">
+        <picture><source type="image/webp" srcset="kouji_a.webp"><img src="kouji_a.jpg" alt="《口技》内页" loading="lazy" width="1100" height="777"></picture>
+        <picture><source type="image/webp" srcset="kouji_b.webp"><img src="kouji_b.jpg" alt="《口技》内页" loading="lazy" width="1100" height="764"></picture>
+        <picture><source type="image/webp" srcset="kouji_c.webp"><img src="kouji_c.jpg" alt="《口技》人物设计" loading="lazy" width="1100" height="764"></picture>
+        <picture><source type="image/webp" srcset="kouji_d.webp"><img src="kouji_d.jpg" alt="《口技》场景设计" loading="lazy" width="1100" height="845"></picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="worker">
+  <div class="wrap">
+    <div class="entry">
+      <div class="head">
+        <h2>《打工鱼的职场百态》</h2>
+        <span class="tag">插图 / IP　2024</span>
+      </div>
+      <div class="wall">
+        <picture><source type="image/webp" srcset="dgy_cover.webp"><img src="dgy_cover.jpg" alt="《打工鱼的职场百态》封面" loading="lazy" width="750" height="400"></picture>
+        <picture><source type="image/webp" srcset="dgy_poster.webp"><img src="dgy_poster.jpg" alt="《打工鱼的职场百态》海报" loading="lazy" width="750" height="998"></picture>
+      </div>
+      <div class="sheet">
+        <img src="dgy_e01.gif" alt="爱你" loading="lazy" width="240" height="240">
+        <img src="dgy_e02.gif" alt="不要" loading="lazy" width="240" height="240">
+        <img src="dgy_e03.gif" alt="吃瓜" loading="lazy" width="240" height="240">
+        <img src="dgy_e04.gif" alt="糊涂" loading="lazy" width="240" height="240">
+        <img src="dgy_e05.gif" alt="拒了" loading="lazy" width="240" height="240">
+        <img src="dgy_e06.gif" alt="冷静" loading="lazy" width="240" height="240">
+        <img src="dgy_e07.gif" alt="凉凉" loading="lazy" width="240" height="240">
+        <img src="dgy_e08.gif" alt="升天" loading="lazy" width="240" height="240">
+        <img src="dgy_e09.gif" alt="生气" loading="lazy" width="240" height="240">
+        <img src="dgy_e10.gif" alt="失落" loading="lazy" width="240" height="240">
+        <img src="dgy_e11.gif" alt="危" loading="lazy" width="240" height="240">
+        <img src="dgy_e12.gif" alt="畏惧" loading="lazy" width="240" height="240">
+        <img src="dgy_e13.gif" alt="耀眼" loading="lazy" width="240" height="240">
+        <img src="dgy_e14.gif" alt="疑惑" loading="lazy" width="240" height="240">
+        <img src="dgy_e15.gif" alt="营业" loading="lazy" width="240" height="240">
+        <img src="dgy_e16.gif" alt="悠闲" loading="lazy" width="240" height="240">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="draw">
+  <div class="wrap">
+    <div class="entry">
+      <div class="head">
+        <h2>插画</h2>
+        <span class="tag">练习们</span>
+      </div>
+      <div class="wall">
+        <picture><source type="image/webp" srcset="art_01.webp"><img src="art_01.jpg" alt="矢量插画" loading="lazy" width="1100" height="652"></picture>
+        <picture><source type="image/webp" srcset="art_06.webp"><img src="art_06.jpg" alt="脉冲" loading="lazy" width="1100" height="812"></picture>
+        <picture><source type="image/webp" srcset="art_07.webp"><img src="art_07.jpg" alt="自画像" loading="lazy" width="764" height="1100"></picture>
+        <picture><source type="image/webp" srcset="art_09.webp"><img src="art_09.jpg" alt="力天使" loading="lazy" width="1100" height="763"></picture>
+        <picture><source type="image/webp" srcset="art_08.webp"><img src="art_08.jpg" alt="四格漫画" loading="lazy" width="1100" height="826"></picture>
+        <picture><source type="image/webp" srcset="art_11.webp"><img src="art_11.jpg" alt="插画练习" loading="lazy" width="1100" height="824"></picture>
+        <picture><source type="image/webp" srcset="art_02.webp"><img src="art_02.jpg" alt="动物练习" loading="lazy" width="1100" height="777"></picture>
+        <picture><source type="image/webp" srcset="art_03.webp"><img src="art_03.jpg" alt="透视练习" loading="lazy" width="1100" height="763"></picture>
+        <picture><source type="image/webp" srcset="art_04.webp"><img src="art_04.jpg" alt="夏亚" loading="lazy" width="1100" height="849"></picture>
+        <picture><source type="image/webp" srcset="art_10.webp"><img src="art_10.jpg" alt="凉宫春日" loading="lazy" width="764" height="1100"></picture>
+        <picture><source type="image/webp" srcset="cw1.webp"><img src="cw1.jpg" alt="动漫角色设计" loading="lazy" width="733" height="1100"></picture>
+        <picture><source type="image/webp" srcset="cw2.webp"><img src="cw2.jpg" alt="漫画背景设计" loading="lazy" width="1100" height="509"></picture>
+        <picture><source type="image/webp" srcset="cw3.webp"><img src="cw3.jpg" alt="插画创作" loading="lazy" width="1100" height="825"></picture>
+        <picture><source type="image/webp" srcset="cw4.webp"><img src="cw4.jpg" alt="动态造型基础" loading="lazy" width="1100" height="778"></picture>
+        <picture><source type="image/webp" srcset="art_05.webp"><img src="art_05.jpg" alt="日常练习" loading="lazy" width="1100" height="952"></picture>
+        <picture><source type="image/webp" srcset="ty_19_portrait.webp"><img src="ty_19_portrait.jpg" alt="人物肖像 绘画练习" loading="lazy" width="764" height="1100"></picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 王嘉皓</span>
+    <a href="mailto:1977132561@qq.com">1977132561@qq.com</a>
+  </div>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="放大">
+  <span class="x" aria-label="关闭">×</span>
+  <img alt="">
+</div>
+
+<script>
+(function(){
+  var lb = document.getElementById('lb');
+  var lbImg = lb.querySelector('img');
+  function open(src, alt){
+    lbImg.src = src; lbImg.alt = alt || '';
+    lb.classList.add('on'); document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    lb.classList.remove('on'); lbImg.removeAttribute('src'); document.body.style.overflow = '';
+  }
+  document.querySelectorAll('img[src]').forEach(function(img){
+    if (img.closest('#lb') || img.closest('.print-only')) return;
+    if (img.closest('.film')) return;
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', function(){ open(img.currentSrc || img.src, img.alt); });
+  });
+  lb.addEventListener('click', function(e){
+    if (e.target === lb || e.target.classList.contains('x')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && lb.classList.contains('on')) close();
+  });
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
